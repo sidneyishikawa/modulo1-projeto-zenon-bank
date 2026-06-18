@@ -5,6 +5,7 @@ package br.com.zenon;
 import java.awt.*;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 public class Main {
     public static void main(String[] args){
@@ -34,6 +35,23 @@ public class Main {
        // transactions.stream().limit(10).forEach(IO::println);
         IO.println(transactionsBadData.size());
         transactionsBadData.stream().limit(10).forEach(IO::println);
+        var fraudAnalyzer = new FrauldAnalyzer(transactions);
+        long fraudCounter = fraudAnalyzer.fraudCounter();
+        IO.println("Total de Fraudes  " + fraudCounter);
+        List<Transaction> highFrauds = fraudAnalyzer.findHighestValueFrauds(3);
+        IO.println("Top 3  fraudes ");
+        highFrauds.stream().map(Transaction::amount).forEach(IO::println);
+
+        IO.println("Top 3  nomes  ");
+        List<String> nomessuspeitos = fraudAnalyzer.findTopClients(5);
+        nomessuspeitos.forEach(IO::println);
+        IO.println("Prejuizo total  ");
+        BigDecimal totalFraudLoss = fraudAnalyzer.calculatetotalFraudLoss();
+        IO.println(totalFraudLoss);
+
+        Map<TransactionType,Long> countbyType = fraudAnalyzer.countFraudsByType();
+        IO.println("Frauldes por tipo  " + countbyType);
+
    }
 
 
